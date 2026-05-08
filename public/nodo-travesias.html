@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodo Travesías · Red Comunitaria</title>
+
+  <meta name="theme-color" content="#208251" />
+  <meta name="description" content="Nodo Travesías, red comunitaria instalable para servicios locales del territorio." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Nodo Travesías" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="../public/icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../public/icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:ital,wght@0,700;0,800;0,900;1,800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../src/styles.css" />
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.2/babel.min.js"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="../src/tweaks-panel.jsx"></script>
+  <script type="text/babel" src="../src/data.jsx"></script>
+  <script type="text/babel" src="../src/glyphs.jsx"></script>
+  <script type="text/babel" src="../src/detail.jsx"></script>
+  <script type="text/babel" src="../src/app.jsx"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('../sw.js').catch((error) => {
+          console.warn('No se pudo registrar el Service Worker de Nodo Travesías:', error);
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>
