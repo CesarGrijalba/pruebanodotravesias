@@ -31,3 +31,11 @@
 - Se agregó una tarjeta “Instalar aplicación” en **Ajustes**.
 - En Android muestra el botón `Instalar ahora` cuando el navegador permite el evento de instalación.
 - En iPhone muestra la ruta manual: Safari > Compartir > Añadir a pantalla de inicio.
+
+## Actualización: tema principal Travesías
+
+- Se añadió el tema **Travesías** como paleta principal de la aplicación.
+- La paleta usa únicamente verde institucional y morado/azulado como acento, evitando el rojo para reducir la carga visual.
+- En modo automático, el tema de día pasa a ser **Travesías** y en la noche se conserva **Tinta/Oscuro**.
+- En modo manual, el usuario puede elegir **Travesías**, Claro, Kraft o Tinta/Oscuro.
+- Se actualizó el color de tema del manifest y la versión de caché del Service Worker.

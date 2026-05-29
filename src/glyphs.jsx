@@ -108,6 +108,34 @@ const Glyph = ({ name, color = 'currentColor', accent, size = 48 }) => {
           <path d="M18 16 V 12 C 18 8 21 6 24 6 C 27 6 30 8 30 12 V 16" stroke={c} strokeWidth="2" strokeLinecap="round" />
         </G>
       );
+    case 'commerce':
+      return (
+        <G size={size}>
+          <path d="M8 22 L24 10 L40 22" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 22 V38 H36 V22" stroke={c} strokeWidth="2" strokeLinejoin="round" />
+          <rect x="16" y="26" width="4" height="12" fill={a} />
+          <rect x="22" y="29" width="4" height="9" fill={a} opacity="0.75" />
+          <rect x="28" y="24" width="4" height="14" fill={a} />
+          <path d="M8 40 H40" stroke={c} strokeWidth="2" strokeLinecap="round" />
+        </G>
+      );
+    case 'mountain':
+      return (
+        <G size={size}>
+          <path d="M5 39 L17 18 L25 30 L32 13 L43 39 Z" stroke={c} strokeWidth="2.2" strokeLinejoin="round" fill={a} fillOpacity="0.12" />
+          <path d="M17 18 L22 27 L25 30" stroke={c} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M32 13 L36 24" stroke={c} strokeWidth="1.8" strokeLinecap="round" />
+        </G>
+      );
+    case 'music':
+      return (
+        <G size={size}>
+          <path d="M18 32 V12 L34 9 V29" stroke={c} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="14" cy="34" r="6" fill={a} />
+          <circle cx="30" cy="31" r="6" fill={a} />
+          <path d="M18 16 L34 13" stroke={c} strokeWidth="2.3" strokeLinecap="round" />
+        </G>
+      );
     case 'home':
       return (
         <G size={size}>

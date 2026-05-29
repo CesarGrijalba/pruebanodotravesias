@@ -11,8 +11,13 @@ const ServiceDetail = ({ service, onClose }) => {
         </button>
 
         <div className="detail-hero">
-          <div className="detail-glyph">
-            <Glyph name={service.glyph} size={72} color="var(--forest)" accent="var(--terracotta)" />
+          <div className="detail-glyph detail-thumbnail">
+            <img
+              className="detail-thumbnail-img"
+              src={resolveAssetPath('public/logos/nodo-travesias.png')}
+              alt={`Miniatura Nodo Travesías para ${service.name}`}
+              loading="lazy"
+            />
           </div>
           <div className="detail-meta">
             <div className="mono tag">{service.category.toUpperCase()}</div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nodo-travesias-v1.1.0';
+const CACHE_NAME = 'nodo-travesias-v1.3.0';
 
 const APP_SHELL = [
   './',
@@ -15,7 +15,9 @@ const APP_SHELL = [
   './public/icons/icon-192.png',
   './public/icons/icon-512.png',
   './public/icons/maskable-512.png',
-  './public/icons/apple-touch-icon.png'
+  './public/icons/apple-touch-icon.png',
+  './public/logos/universidad-amazonia.png',
+  './public/logos/nodo-travesias.png'
 ];
 
 self.addEventListener('install', (event) => {

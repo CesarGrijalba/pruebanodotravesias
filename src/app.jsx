@@ -11,6 +11,22 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 
 const THEMES = {
+  travesias: {
+    name: 'Travesías',
+    '--bg':           '#F3F8F3',
+    '--paper':        '#FFFFFF',
+    '--ink':          '#18251F',
+    '--ink-soft':     'color-mix(in srgb, #18251F 72%, transparent)',
+    '--ink-faint':    'color-mix(in srgb, #18251F 48%, transparent)',
+    '--line':         'color-mix(in srgb, #284F3D 22%, transparent)',
+    '--forest':       '#168A4B',
+    '--forest-deep':  '#0B6F37',
+    '--terracotta':   '#4B3C96',
+    '--olive':        '#2BA66B',
+    '--alert':        '#4B3C96',
+    '--card':         '#FFFFFF',
+    '--clay-border':  '#4B3C96',
+  },
   claro: {
     name: 'Claro',
     '--bg':           '#F5F5F5',
@@ -62,7 +78,7 @@ const THEMES = {
 };
 
 function applyTheme(themeKey) {
-  const theme = THEMES[themeKey] || THEMES.claro;
+  const theme = THEMES[themeKey] || THEMES.travesias;
   const root = document.documentElement;
   Object.entries(theme).forEach(([k, v]) => {
     if (k.startsWith('--')) root.style.setProperty(k, v);
@@ -98,10 +114,44 @@ function getColombiaTimeLabel(date = new Date()) {
 
 function getAutoThemeByColombiaTime(date = new Date()) {
   const hour = getColombiaHour(date);
-  return hour >= 6 && hour < 18 ? 'claro' : 'tinta';
+  return hour >= 6 && hour < 18 ? 'travesias' : 'tinta';
 }
 
-const THEME_ORDER = ['claro', 'kraft', 'tinta'];
+const THEME_ORDER = ['travesias', 'claro', 'kraft', 'tinta'];
+
+const THEME_MODE_KEY = 'nodo-travesias-theme-mode';
+const MANUAL_THEME_KEY = 'nodo-travesias-manual-theme';
+
+function readStoredValue(key, fallback) {
+  try {
+    return window.localStorage.getItem(key) || fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function writeStoredValue(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (error) {
+    // En navegadores con almacenamiento bloqueado, la app sigue funcionando en memoria.
+  }
+}
+
+function getStoredThemeMode() {
+  return readStoredValue(THEME_MODE_KEY, 'auto') === 'manual' ? 'manual' : 'auto';
+}
+
+function getStoredManualTheme() {
+  const stored = readStoredValue(MANUAL_THEME_KEY, 'travesias');
+  return THEME_ORDER.includes(stored) ? stored : 'travesias';
+}
+
+function resolveAssetPath(pathFromRoot) {
+  const cleanPath = String(pathFromRoot || '').replace(/^\.\//, '');
+  const prefix = window.location.pathname.includes('/public/') ? '../' : './';
+  return `${prefix}${cleanPath}`;
+}
 
 // =============================================================================
 // Sub-components
@@ -191,24 +241,15 @@ const Masthead = ({ nodeName }) => (
       <div className="mono kicker right">AÑO III · ED. 84</div>
     </div>
     <div className="masthead-title">
-      <div className="masthead-mark">
-        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-          <circle cx="36" cy="36" r="34" stroke="var(--ink)" strokeWidth="1.5"/>
-          <circle cx="36" cy="36" r="4" fill="var(--terracotta)"/>
-          <circle cx="12" cy="24" r="3" fill="var(--forest)"/>
-          <circle cx="60" cy="20" r="3" fill="var(--forest)"/>
-          <circle cx="14" cy="54" r="3" fill="var(--forest)"/>
-          <circle cx="58" cy="56" r="3" fill="var(--forest)"/>
-          <circle cx="36" cy="8" r="3" fill="var(--forest)"/>
-          <line x1="36" y1="36" x2="12" y2="24" stroke="var(--ink)" strokeWidth="0.8"/>
-          <line x1="36" y1="36" x2="60" y2="20" stroke="var(--ink)" strokeWidth="0.8"/>
-          <line x1="36" y1="36" x2="14" y2="54" stroke="var(--ink)" strokeWidth="0.8"/>
-          <line x1="36" y1="36" x2="58" y2="56" stroke="var(--ink)" strokeWidth="0.8"/>
-          <line x1="36" y1="36" x2="36" y2="8" stroke="var(--ink)" strokeWidth="0.8"/>
-        </svg>
-      </div>
+      <img
+    src="./public/logos/nodo-travesias.png"
+    alt="Logo Nodo Travesías"
+    width="140"
+    height="100"
+    className="masthead-logo"
+  />
       <div className="masthead-text">
-        <h1 className="wordmark">Nodo <em>{nodeName}</em></h1>
+        <h1 className="wordmark">Red comunitaria Unimazonia: <em>{nodeName}</em></h1>
         <div className="wordmark-sub">Una red que hicimos entre vecinos.</div>
       </div>
       <div className="masthead-meta mono">
@@ -226,8 +267,13 @@ const ServiceCard = ({ service, onOpen, density }) => {
   return (
     <button className={`card ${big ? 'card-big' : 'card-compact'}`} onClick={() => onOpen(service)}>
       <div className="card-head">
-        <div className="card-glyph">
-          <Glyph name={service.glyph} size={big ? 44 : 32} color="var(--forest-deep)" accent="var(--terracotta)" />
+        <div className="card-glyph card-thumbnail">
+          <img
+            className="service-thumbnail"
+            src={resolveAssetPath('public/logos/nodo-travesias.png')}
+            alt={`Miniatura Nodo Travesías para ${service.name}`}
+            loading="lazy"
+          />
         </div>
         <div className="mono card-cat">{service.category}</div>
       </div>
@@ -306,6 +352,36 @@ const Footer = () => (
   </footer>
 );
 
+const PartnersSection = () => (
+  <section className="partners-section" aria-label="Aliados institucionales">
+    <div className="mono partners-kicker">ALIADOS DEL NODO</div>
+    <div className="partners-grid">
+      <article className="partner-card">
+        <div className="partner-logo-box">
+          <img
+            className="partner-logo partner-logo-university"
+            src={resolveAssetPath('public/logos/universidad-amazonia.png')}
+            alt="Universidad de la Amazonia"
+            loading="lazy"
+          />
+        </div>
+        <div className="mono partner-label">UNIVERSIDAD</div>
+      </article>
+      <article className="partner-card">
+        <div className="partner-logo-box">
+          <img
+            className="partner-logo partner-logo-node"
+            src={resolveAssetPath('public/logos/ing-sistemas.png')}
+            alt="Programa ingeniería de sistemas"
+            loading="lazy"
+          />
+        </div>
+        <div className="mono partner-label">PROGRAMA</div>
+      </article>
+    </div>
+  </section>
+);
+
 // =============================================================================
 // Tweaks
 // =============================================================================
@@ -371,7 +447,7 @@ const InicioTab = ({ tweaks, alertsService }) => (
           Esta es la red que <em>tejemos</em> entre vecinos.
         </h2>
         <p className="welcome-sub">
-          11 servicios que funcionan en el territorio, aún cuando se cae el internet. Explora en la pestaña de Servicios.
+          {SERVICES.length} servicios que funcionan en el territorio, aun cuando se cae el internet. Explora en la pestaña de Servicios.
         </p>
       </div>
     </section>
@@ -385,6 +461,8 @@ const InicioTab = ({ tweaks, alertsService }) => (
       </blockquote>
       <div className="quote-by">— Doña Evelia, Vereda Alto Bonito</div>
     </section>
+
+    <PartnersSection />
   </div>
 );
 
@@ -425,7 +503,7 @@ const RedTab = () => (
         <div className="mono wstat-label">VEREDAS</div>
       </div>
       <div className="wstat">
-        <div className="wstat-num">11</div>
+        <div className="wstat-num">{SERVICES.length}</div>
         <div className="mono wstat-label">MÓDULOS</div>
       </div>
     </div>
@@ -434,23 +512,68 @@ const RedTab = () => (
   </div>
 );
 
-const AutoThemeCard = ({ currentTheme, colombiaTimeLabel }) => {
-  const isDay = currentTheme === 'claro';
+const ThemeModeControl = ({
+  mode,
+  manualTheme,
+  currentTheme,
+  colombiaTimeLabel,
+  onModeChange,
+  onManualThemeChange,
+}) => {
+  const isAuto = mode === 'auto';
+  const themeLabel = THEMES[currentTheme]?.name || 'Travesías';
+
   return (
-    <div className="settings-card">
-      <div className="settings-card-icon" aria-hidden="true">{isDay ? '☀️' : '🌙'}</div>
+    <div className="settings-card settings-card-wide">
+      <div className="settings-card-icon" aria-hidden="true">{isAuto ? '☀️' : '🎨'}</div>
       <div className="settings-card-body">
-        <div className="settings-card-title">Tema automático</div>
+        <div className="settings-card-title">Tema de la aplicación</div>
         <p className="settings-card-text">
-          La pantalla cambia sola según la hora de Colombia para que sea cómoda de leer.
+          El usuario puede dejar el tema automático según la hora de Colombia o elegir manualmente la apariencia.
         </p>
-        <div className="settings-meta-row mono">
+
+        <div className="segmented-control theme-mode-control" role="group" aria-label="Modo de tema">
+          <button
+            className={isAuto ? 'active' : ''}
+            onClick={() => onModeChange('auto')}
+            type="button"
+          >
+            Automático
+          </button>
+          <button
+            className={!isAuto ? 'active' : ''}
+            onClick={() => onModeChange('manual')}
+            type="button"
+          >
+            Manual
+          </button>
+        </div>
+
+        <div className="settings-meta-row mono theme-status-row">
           <span>Ahora: {colombiaTimeLabel} COL</span>
-          <span className="settings-chip">{isDay ? 'CLARO' : 'NOCTURNO'}</span>
+          <span className="settings-chip">{isAuto ? `AUTO · ${themeLabel.toUpperCase()}` : `MANUAL · ${themeLabel.toUpperCase()}`}</span>
         </div>
-        <div className="settings-schedule">
-          Claro: 6:00 a.m. – 5:59 p.m. · Nocturno: 6:00 p.m. – 5:59 a.m.
-        </div>
+
+        {isAuto ? (
+          <div className="settings-schedule">
+            Automático: Travesías de 6:00 a.m. a 5:59 p.m. · Nocturno de 6:00 p.m. a 5:59 a.m.
+          </div>
+        ) : (
+          <div className="theme-choice-grid" role="group" aria-label="Elegir tema manual">
+            {THEME_ORDER.map((key) => (
+              <button
+                key={key}
+                type="button"
+                className={`theme-choice ${manualTheme === key ? 'active' : ''}`}
+                onClick={() => onManualThemeChange(key)}
+                aria-pressed={manualTheme === key}
+              >
+                <span className="theme-choice-swatch" style={{ background: THEMES[key]['--terracotta'] }} />
+                <span>{THEMES[key].name}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -555,7 +678,119 @@ const InstallPwaCard = () => {
   );
 };
 
-const AjustesTab = ({ tweaks, setTweak, currentTheme, colombiaTimeLabel }) => (
+const AuthModal = ({ view, onClose, onViewChange }) => {
+  const emptyForm = { name: '', email: '', password: '', phone: '' };
+  const [form, setForm] = useState(emptyForm);
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    setForm(emptyForm);
+    setMessage('');
+  }, [view]);
+
+  if (!view) return null;
+
+  const updateField = (field) => (event) => {
+    setForm((current) => ({ ...current, [field]: event.target.value }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (view === 'forgot') {
+      setMessage('Código enviado al correo registrado. Revisa tu bandeja de entrada.');
+      return;
+    }
+
+    if (view === 'register') {
+      setMessage('Registro recibido. Ya puedes iniciar sesión con tu correo y contraseña.');
+      return;
+    }
+
+    setMessage('Datos recibidos. Inicio de sesión preparado para conectar con el backend.');
+  };
+
+  const isLogin = view === 'login';
+  const isRegister = view === 'register';
+  const isForgot = view === 'forgot';
+  const title = isRegister ? 'Crear cuenta' : isForgot ? 'Recuperar contraseña' : 'Iniciar sesión';
+  const subtitle = isRegister
+    ? 'Regístrate para publicar, gestionar servicios y participar en el nodo.'
+    : isForgot
+      ? 'Escribe tu correo y recibe un código para recuperar el acceso.'
+      : 'Ingresa con tu correo y contraseña para gestionar el nodo.';
+
+  return (
+    <div className="auth-scrim" onClick={onClose} role="presentation">
+      <div className="auth-dialog" onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button className="auth-close" onClick={onClose} aria-label="Cerrar ventana de cuenta" type="button">×</button>
+
+        <div className="auth-header">
+          <div className="auth-logo-box" aria-hidden="true">
+            <img className="auth-logo" src={resolveAssetPath('public/logos/nodo-travesias.png')} alt="" />
+          </div>
+          <div>
+            <div className="mono auth-kicker">MI CUENTA · NODO TRAVESÍAS</div>
+            <h3 id="auth-title" className="auth-title">{title}</h3>
+            <p className="auth-subtitle">{subtitle}</p>
+          </div>
+        </div>
+
+        <form className="auth-form" onSubmit={handleSubmit}>
+          {isRegister && (
+            <label className="auth-field">
+              <span>Nombre</span>
+              <input type="text" value={form.name} onChange={updateField('name')} placeholder="Tu nombre completo" required />
+            </label>
+          )}
+
+          <label className="auth-field">
+            <span>Correo</span>
+            <input type="email" value={form.email} onChange={updateField('email')} placeholder="correo@ejemplo.com" required />
+          </label>
+
+          {!isForgot && (
+            <label className="auth-field">
+              <span>Contraseña</span>
+              <input type="password" value={form.password} onChange={updateField('password')} placeholder="••••••••" required minLength={6} />
+            </label>
+          )}
+
+          {isRegister && (
+            <label className="auth-field">
+              <span>Número de celular</span>
+              <input type="tel" value={form.phone} onChange={updateField('phone')} placeholder="300 000 0000" required />
+            </label>
+          )}
+
+          {message && <div className="auth-message" role="status">{message}</div>}
+
+          <button className="btn btn-primary auth-submit" type="submit">
+            {isForgot ? 'Recibir código' : isRegister ? 'Registrarme' : 'Entrar'}
+          </button>
+        </form>
+
+        <div className="auth-links">
+          {isLogin && (
+            <>
+              <button type="button" onClick={() => onViewChange('forgot')}>¿Olvidaste tu contraseña?</button>
+              <span>·</span>
+              <button type="button" onClick={() => onViewChange('register')}>Registro</button>
+            </>
+          )}
+          {isRegister && (
+            <button type="button" onClick={() => onViewChange('login')}>Ya tengo cuenta, iniciar sesión</button>
+          )}
+          {isForgot && (
+            <button type="button" onClick={() => onViewChange('login')}>Volver a iniciar sesión</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const AjustesTab = ({ tweaks, setTweak, currentTheme, colombiaTimeLabel, themeMode, manualTheme, onThemeModeChange, onManualThemeChange, onOpenAuth }) => (
   <div className="tab-content" style={{ paddingTop: '24px' }}>
     <div className="section-head">
       <div className="mono section-kicker">CONFIG</div>
@@ -567,12 +802,19 @@ const AjustesTab = ({ tweaks, setTweak, currentTheme, colombiaTimeLabel }) => (
       <div className="card-body" style={{ marginTop: 0 }}>
         <div className="card-name" style={{ fontSize: '18px', marginBottom: '8px' }}>Mi Cuenta</div>
         <div className="card-tagline" style={{ marginBottom: '16px' }}>Inicia sesión para gestionar el nodo o publicar en servicios.</div>
-        <button className="btn btn-primary" style={{ width: '100%' }}>Iniciar Sesión</button>
+        <button className="btn btn-primary" style={{ width: '100%' }} type="button" onClick={() => onOpenAuth('login')}>Iniciar Sesión</button>
       </div>
     </div>
 
     <section className="settings-list" aria-label="Preferencias de la aplicación">
-      <AutoThemeCard currentTheme={currentTheme} colombiaTimeLabel={colombiaTimeLabel} />
+      <ThemeModeControl
+        mode={themeMode}
+        manualTheme={manualTheme}
+        currentTheme={currentTheme}
+        colombiaTimeLabel={colombiaTimeLabel}
+        onModeChange={onThemeModeChange}
+        onManualThemeChange={onManualThemeChange}
+      />
       <DensityControl value={tweaks.density} onChange={(value) => setTweak('density', value)} />
       <NodeNameControl value={tweaks.nodeName} onChange={(value) => setTweak('nodeName', value)} />
       <InstallPwaCard />
@@ -585,17 +827,6 @@ const AjustesTab = ({ tweaks, setTweak, currentTheme, colombiaTimeLabel }) => (
     </section>
 
     <TweaksUI tweaks={tweaks} setTweak={setTweak} />
-
-    <div style={{ marginTop: '48px', marginBottom: '24px', display: 'flex', justifyContent: 'space-around', opacity: 0.6 }}>
-      <div style={{ textAlign: 'center' }}>
-        <Glyph name="university" size={48} color="var(--ink-soft)" />
-        <div className="mono" style={{ fontSize: '10px', marginTop: '8px', letterSpacing: '0.1em' }}>UNIVERSIDAD</div>
-      </div>
-      <div style={{ textAlign: 'center' }}>
-        <Glyph name="group" size={48} color="var(--ink-soft)" />
-        <div className="mono" style={{ fontSize: '10px', marginTop: '8px', letterSpacing: '0.1em' }}>SEMILLERO</div>
-      </div>
-    </div>
   </div>
 );
 
@@ -603,20 +834,34 @@ const App = () => {
   const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const [activeService, setActiveService] = useState(null);
   const [currentTab, setCurrentTab] = useState('inicio');
-  const [currentTheme, setCurrentTheme] = useState(() => getAutoThemeByColombiaTime());
+  const [authView, setAuthView] = useState(null);
+  const [themeMode, setThemeMode] = useState(() => getStoredThemeMode());
+  const [manualTheme, setManualTheme] = useState(() => getStoredManualTheme());
+  const [currentTheme, setCurrentTheme] = useState(() => {
+    const storedMode = getStoredThemeMode();
+    return storedMode === 'manual' ? getStoredManualTheme() : getAutoThemeByColombiaTime();
+  });
   const [colombiaTimeLabel, setColombiaTimeLabel] = useState(() => getColombiaTimeLabel());
 
   useEffect(() => {
-    const syncThemeWithColombiaTime = () => {
+    writeStoredValue(THEME_MODE_KEY, themeMode);
+  }, [themeMode]);
+
+  useEffect(() => {
+    writeStoredValue(MANUAL_THEME_KEY, manualTheme);
+  }, [manualTheme]);
+
+  useEffect(() => {
+    const syncTheme = () => {
       const now = new Date();
-      setCurrentTheme(getAutoThemeByColombiaTime(now));
       setColombiaTimeLabel(getColombiaTimeLabel(now));
+      setCurrentTheme(themeMode === 'auto' ? getAutoThemeByColombiaTime(now) : manualTheme);
     };
 
-    syncThemeWithColombiaTime();
-    const id = setInterval(syncThemeWithColombiaTime, 60000);
+    syncTheme();
+    const id = setInterval(syncTheme, 60000);
     return () => clearInterval(id);
-  }, []);
+  }, [themeMode, manualTheme]);
 
   useEffect(() => {
     applyTheme(currentTheme);
@@ -649,12 +894,18 @@ const App = () => {
             setTweak={setTweak}
             currentTheme={currentTheme}
             colombiaTimeLabel={colombiaTimeLabel}
+            themeMode={themeMode}
+            manualTheme={manualTheme}
+            onThemeModeChange={setThemeMode}
+            onManualThemeChange={setManualTheme}
+            onOpenAuth={setAuthView}
           />
         )}
       </main>
 
       {/* Overlays */}
       <ServiceDetail service={activeService} onClose={() => setActiveService(null)} />
+      <AuthModal view={authView} onClose={() => setAuthView(null)} onViewChange={setAuthView} />
       
       {/* Bottom Navigation */}
       <BottomNav currentTab={currentTab} onTabChange={setCurrentTab} />

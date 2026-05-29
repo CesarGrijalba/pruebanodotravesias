@@ -5,21 +5,21 @@
 
 :root {
   /* === Semantic colors (overridden by JS themes) === */
-  --bg:           oklch(94% 0.028 82);
-  --paper:        oklch(99% 0.012 82);
-  --ink:          oklch(20% 0.030 60);
-  --ink-soft:     oklch(40% 0.025 65);
-  --ink-faint:    oklch(60% 0.020 70);
-  --line:         oklch(83% 0.030 80);
-  --forest:       oklch(42% 0.120 145);
-  --forest-deep:  oklch(30% 0.090 145);
-  --terracotta:   oklch(58% 0.170 48);
-  --olive:        oklch(65% 0.080 115);
-  --alert:        oklch(53% 0.180 38);
-  --card:         oklch(99% 0.010 82);
+  --bg:           #F3F8F3;
+  --paper:        #FFFFFF;
+  --ink:          #18251F;
+  --ink-soft:     color-mix(in srgb, #18251F 72%, transparent);
+  --ink-faint:    color-mix(in srgb, #18251F 48%, transparent);
+  --line:         color-mix(in srgb, #284F3D 22%, transparent);
+  --forest:       #168A4B;
+  --forest-deep:  #0B6F37;
+  --terracotta:   #4B3C96;
+  --olive:        #2BA66B;
+  --alert:        #4B3C96;
+  --card:         #FFFFFF;
 
   /* === Clay design token (overridden per theme) === */
-  --clay-border:  oklch(78% 0.045 75);
+  --clay-border:  #4B3C96;
 
   /* === Radii — generous clay rounding === */
   --r-sm:  12px;
@@ -65,10 +65,10 @@ body {
   -webkit-font-smoothing: antialiased;
   /* Warm earthy blob gradients — more saturated for clay feel */
   background-image:
-    radial-gradient(ellipse 70% 55% at 4%  8%,  color-mix(in oklch, var(--terracotta) 18%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 4%  8%,  color-mix(in oklch, var(--terracotta) 10%, transparent) 0%, transparent 55%),
     radial-gradient(ellipse 55% 45% at 96% 88%, color-mix(in oklch, var(--forest)     12%, transparent) 0%, transparent 50%),
     radial-gradient(ellipse 45% 38% at 72% 12%, color-mix(in oklch, var(--olive)      10%, transparent) 0%, transparent 46%),
-    radial-gradient(ellipse 38% 28% at 18% 92%, color-mix(in oklch, var(--terracotta)  8%, transparent) 0%, transparent 40%);
+    radial-gradient(ellipse 38% 28% at 18% 92%, color-mix(in oklch, var(--terracotta)  6%, transparent) 0%, transparent 40%);
 }
 
 .mono { font-family: var(--mono); letter-spacing: 0.02em; }
@@ -534,6 +534,21 @@ body {
 }
 .card-compact .card-glyph { width: 44px; height: 44px; }
 
+.card-thumbnail {
+  padding: 7px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.service-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 2px color-mix(in oklch, var(--ink) 12%, transparent));
+}
+.card-compact .card-thumbnail { padding: 5px; }
+
+
 .card-cat {
   font-size: 10px;
   color: var(--ink-faint);
@@ -668,6 +683,70 @@ body {
   position: relative;
 }
 
+
+/* ============================================================================
+   Institutional partners — visible at the bottom of the main page
+   ============================================================================ */
+.partners-section {
+  margin: 0 0 64px;
+  padding: 26px;
+  border: 3px solid var(--clay-border);
+  border-radius: var(--r-xl);
+  background: color-mix(in oklch, var(--forest) 5%, var(--card));
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.46) 0%, transparent 55%);
+  box-shadow: var(--clay-shadow);
+}
+.partners-kicker {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--terracotta);
+  font-weight: 800;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.partner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border: 2px solid color-mix(in oklch, var(--clay-border) 75%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in oklch, var(--paper) 82%, transparent);
+}
+.partner-logo-box {
+  width: 100%;
+  min-height: 138px;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+}
+.partner-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.partner-logo-university { max-width: 260px; max-height: 150px; }
+.partner-logo-node       { max-width: 300px; max-height: 170px; }
+.partner-label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  font-weight: 800;
+  text-align: center;
+}
+
 /* ============================================================================
    Footer
    ============================================================================ */
@@ -784,6 +863,20 @@ body {
     3px 4px 12px color-mix(in oklch, var(--clay-border) 35%, transparent),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
 }
+
+.detail-thumbnail {
+  padding: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.detail-thumbnail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 4px color-mix(in oklch, var(--ink) 14%, transparent));
+}
+
 .tag {
   font-size: 11px;
   letter-spacing: 0.15em;
@@ -896,6 +989,7 @@ body {
   .welcome-stats  { justify-content: flex-start; }
   .wstat-num      { font-size: 42px; }
   .footer { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .partners-grid { grid-template-columns: 1fr; }
   .detail-stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(2)                     { border-right: none; }
   .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 2px solid var(--clay-border); }
@@ -914,6 +1008,9 @@ body {
   .masthead-title { grid-template-columns: 1fr; text-align: left; }
   .masthead-mark svg { width: 56px; height: 56px; }
   .footer       { grid-template-columns: 1fr; gap: 24px; }
+  .partners-section { padding: 18px; margin-bottom: 46px; }
+  .partner-logo-box { min-height: 118px; }
+  .theme-choice-grid { grid-template-columns: 1fr; }
   .detail-panel { padding: 28px 22px 44px; width: 100vw; }
   .detail-hero  { flex-direction: column; align-items: flex-start; }
   .detail-glyph { width: 80px; height: 80px; }
@@ -1124,6 +1221,48 @@ body {
   box-shadow: 1px 2px 0 var(--forest-deep);
 }
 
+
+.theme-mode-control {
+  margin: 10px 0 12px;
+}
+.theme-status-row {
+  margin-top: 4px;
+}
+.theme-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.theme-choice {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--clay-border);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 var(--clay-border);
+}
+.theme-choice.active {
+  border-color: var(--forest-deep);
+  background: color-mix(in oklch, var(--forest) 14%, var(--paper));
+  color: var(--forest-deep);
+  box-shadow: 1px 2px 0 var(--forest-deep);
+}
+.theme-choice-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  flex-shrink: 0;
+}
+
 .settings-input {
   width: 100%;
   min-height: 46px;
@@ -1176,6 +1315,178 @@ body {
   background: color-mix(in oklch, var(--terracotta) 10%, var(--paper));
 }
 
+
+
+/* ============================================================================
+   Account modal — login / register / password recovery
+   ============================================================================ */
+.auth-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: color-mix(in oklch, var(--ink) 58%, transparent);
+  backdrop-filter: blur(8px);
+  animation: scrimIn 0.18s ease;
+}
+
+.auth-dialog {
+  position: relative;
+  width: min(470px, 100%);
+  max-height: min(92vh, 760px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 3px solid var(--clay-border);
+  border-radius: var(--r-xl);
+  background: var(--card);
+  background-image:
+    radial-gradient(circle at 10% 0%, color-mix(in oklch, var(--forest) 12%, transparent), transparent 32%),
+    radial-gradient(circle at 100% 15%, color-mix(in oklch, var(--terracotta) 12%, transparent), transparent 34%),
+    linear-gradient(145deg, rgba(255,255,255,0.58) 0%, transparent 62%);
+  box-shadow:
+    5px 7px 0 var(--clay-border),
+    0 24px 80px color-mix(in oklch, var(--ink) 34%, transparent);
+}
+
+.auth-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--clay-border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 var(--clay-border);
+}
+
+.auth-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding-right: 36px;
+  margin-bottom: 20px;
+}
+
+.auth-logo-box {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  padding: 9px;
+  border: 2px solid var(--clay-border);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+  box-shadow: 2px 3px 0 color-mix(in oklch, var(--clay-border) 70%, transparent);
+}
+
+.auth-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.auth-kicker {
+  margin-bottom: 5px;
+  color: var(--terracotta);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.auth-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.auth-subtitle {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.auth-form {
+  display: grid;
+  gap: 13px;
+}
+
+.auth-field {
+  display: grid;
+  gap: 7px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.auth-field input {
+  min-height: 48px;
+  border: 2px solid var(--clay-border);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: 800 15px/1 var(--sans);
+  padding: 0 14px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+.auth-field input:focus {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--forest) 18%, transparent);
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-message {
+  padding: 11px 12px;
+  border-left: 5px solid var(--forest);
+  border-radius: var(--r-sm);
+  background: color-mix(in oklch, var(--forest) 10%, var(--paper));
+  color: var(--forest-deep);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.auth-links button {
+  border: none;
+  background: transparent;
+  color: var(--terracotta);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .bottom-nav {
   position: fixed;
@@ -1235,3 +1546,21 @@ body {
   justify-content: center;
 }
 
+
+@media (max-width: 560px) {
+  .theme-choice-grid { grid-template-columns: 1fr; }
+}
+
+.masthead-logo {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .auth-scrim { padding: 14px; align-items: end; }
+  .auth-dialog { width: 100%; padding: 20px; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+  .auth-header { grid-template-columns: 1fr; padding-right: 34px; }
+  .auth-logo-box { width: 68px; height: 68px; }
+}
